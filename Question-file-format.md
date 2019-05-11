@@ -1,8 +1,6 @@
-# Формат файла вопросов
+Example - [example.json](assets/questions/example.json)
 
-Пример - [example.json](assets/questions/example.json)
-
-Файл состоит из 2х блоков, `header` и `questions`
+The file contains two blocks, `header` и `questions`
 
 ```
 {
@@ -11,32 +9,34 @@
 }
 ```
 
-`header` часть представляет из себя описание метаданных файла и состоит из полей
+`header` contains some test information
 ```
 {
-    "name": "название теста",
-    "Number": "номер теста",
-    "Passing Score": количество очков для прохождения,
-    "Time Limit": "временные рамки",
-    "File Version": "версия файла",
-    "describe": "описание формата файла",
-    "tags": ["поддерживаемые теги вопросов"]
+    "name": "test name",
+    "Number": "test number",
+    "Passing Score": "needed scores for pass test",
+    "Time Limit": "time limit",
+    "File Version": "file verions",
+    "describe": "some description",
+    "tags": ["supported tags for questions", "..."]
 }
 ```
-`questions` часть представляет из себя массив вопросов и состоит из полей
+`questions` contains questions, each question contains next fields
 ```
 {
-  "id": номер вопроса,
-  "text": "текст вопроса",
-  "answers": [варианты значений являющихся ответом на вопрос],
-  "variants": [варианты ответа на вопрос],
-  "tags": ["теги вопросоа"],
-  "hintUrl": "Абсолютная ссылка на подсказку",
-  "hint": "строка подсказки на вопрос, может содержать как ссылку на документацию так и любой текст"
+  "id": question number,
+  "text": "question text",
+  "answers": ["", ""],
+  "variants": [{}, {}],
+  "tags": ["question tag", "..."],
+  "hintUrl": "Absolute url to question hint",
+  "hint": "question "hint
 }
 ```
 
-поле `answers` представляет из себя плоский массив с полями формата `integer` или `string` описывающие
+one question can be the single type, for choice (if filled variants field) or for input (if filled answers field)
+
+field `answers` contains `integer` or `string` описывающие
 допустимые варианты ответа на вопрос и используется с вопросами где необходим ввод значения
 
 поле `variants` представляет из себя массив содержащий в себе ассоциативные списки представляющие собой данные варианта
