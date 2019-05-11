@@ -9,15 +9,15 @@ The file contains two blocks, `header` и `questions`
 }
 ```
 
-`header` contains some test information
+`header` contains some information about this test
 ```
 {
     "name": "test name",
     "Number": "test number",
-    "Passing Score": "needed scores for pass test",
+    "Passing Score": "needed score count for pass test",
     "Time Limit": "time limit",
-    "File Version": "file verions",
-    "describe": "some description",
+    "File Version": "file version",
+    "describe": "test description",
     "tags": ["supported tags for questions", "..."]
 }
 ```
@@ -29,23 +29,21 @@ The file contains two blocks, `header` и `questions`
   "answers": ["", ""],
   "variants": [{}, {}],
   "tags": ["question tag", "..."],
-  "hintUrl": "Absolute url to question hint",
-  "hint": "question "hint
+  "hintUrl": "Absolute url to hint",
+  "hint": "simple text hint"
 }
 ```
 
 one question can be the single type, for choice (if filled variants field) or for input (if filled answers field)
 
-field `answers` contains `integer` or `string` описывающие
-допустимые варианты ответа на вопрос и используется с вопросами где необходим ввод значения
+field `answers` contains one or more `integer` or `string` and describe available correct answers if the field does not empty that means the question is a type `input`
 
-поле `variants` представляет из себя массив содержащий в себе ассоциативные списки представляющие собой данные варианта
-ответа в формате
+field `variants` contains answers variants in the format below and if the field does not empty that means the question is a type `choice`
 
 ```
 {
-    "id": "идентификатор варианта от A до Z",
-    "text": "текст варианта ответа",
-    "isCorrect": флаг, указывающий что вариант является правильным
+    "id": "answer number or him id, example A-Z",
+    "text": "answer text",
+    "isCorrect": flag is means than this answer is correct
 }
 ```
